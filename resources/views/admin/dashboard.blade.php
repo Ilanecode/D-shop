@@ -11,7 +11,7 @@
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
     <div>
         <h1 class="font-display font-black text-2xl sm:text-3xl lg:text-4xl text-gray-900 tracking-tight">Tableau de bord D-shop</h1>
-        <p class="text-sm sm:text-base text-gray-600 mt-1">Suivi de votre activité commerciale à Abidjan</p>
+        <p class="text-sm sm:text-base text-gray-600 mt-1">Suivez de votre activité commerciale</p>
     </div>
     <a href="{{ route('admin.articles.index') }}"
         class="inline-flex items-center gap-2.5 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-base px-6 py-3.5 rounded-full shadow-lg shadow-orange-600/25 transition-all self-start focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-500/40">
@@ -22,7 +22,7 @@
 
 <!-- Alerte stock bas -->
 @if($stockBas->isNotEmpty())
-    <div class="p-5 rounded-3xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4" role="alert">
+    <div id="stock-bas-alert" class="p-5 rounded-3xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-500" role="alert">
         <div class="flex items-start gap-3">
             <svg class="w-6 h-6 text-amber-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
             <div>
@@ -192,4 +192,16 @@
         </table>
     </div>
 </div>
+
+@if($stockBas->isNotEmpty())
+<script>
+    setTimeout(function () {
+        const alertBox = document.getElementById('stock-bas-alert');
+        if (!alertBox) return;
+        alertBox.style.opacity = '0';
+        alertBox.style.transform = 'translateY(-6px)';
+        setTimeout(() => alertBox.remove(), 500);
+    }, 5000);
+</script>
+@endif
 @endsection

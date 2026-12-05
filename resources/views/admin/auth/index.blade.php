@@ -166,14 +166,14 @@
                         @csrf
                         <input type="hidden" name="form_type" value="register">
                         <div>
-                            <label for="reg-name" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">Nom de l'administrateur *</label>
+                            <label for="reg-name" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">Nom de l'administrateur</label>
                             <input type="text" id="reg-name" name="name" value="{{ $initial === 'register' ? old('name') : '' }}" required
-                                   autocomplete="username" placeholder="Ex : Cyril ou Admin D-shop"
+                                   autocomplete="username" placeholder="Ex : Nom Administrateur"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all">
                         </div>
 
                         <div>
-                            <label for="reg-password" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">Mot de passe *</label>
+                            <label for="reg-password" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">Mot de passe</label>
                             <div class="relative">
                                 <input type="password" id="reg-password" name="password" required minlength="8"
                                        autocomplete="new-password" placeholder="Minimum 8 caractères"
